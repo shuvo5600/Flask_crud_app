@@ -28,7 +28,11 @@ def insert():
         email= request.form['email']
         phone= request.form['phone']
         Cur = mysql.connection.cursor()
-        Cur.execute("INSERT INTO students(name ,email , phone ) VALUES (%s,%s,%s)",(name, email, phone))
+        Cur.execute("""
+        INSERT INTO students
+        (name ,email , phone ) 
+        VALUES (%s,%s,%s)""",(name, email, phone))
+        AUTO_INCREMENT=1000
         mysql.connection.commit()
         return redirect(url_for('Index'))
 
@@ -55,6 +59,17 @@ def update():
         return redirect(url_for('Index'))
 
 
+@app.route('/delete/<string:id_data>' , methods=['GET','POST'])
+def delete(id_data):
+    flash('Data Deleted Successfully')
+
+    Cur = mysql.connection.cursor()
+    Cur.execute("""
+    DELETE FROM students 
+    WHERE id = %s
+    """, (id_data))
+    mysql.connection.commit()
+    return redirect(url_for('Index'))
 
 if __name__ == '__main__':
     app.run(debug=True)
